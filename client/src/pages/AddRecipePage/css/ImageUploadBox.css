@@ -1,0 +1,27 @@
+.upload-box {
+  width: 100%;
+  height: 160px;
+  border-radius: 12px;
+  border: 2px dashed #d0d0d0;
+  background: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-box:hover {
+  background: #f0f0f0;
+}
+
+.upload-inner {
+  text-align: center;
+  color: #555;
+}
+
+.camera-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
