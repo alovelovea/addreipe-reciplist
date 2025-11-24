@@ -2,17 +2,17 @@ import React, { useState } from "react";
 import "./../css/RecipeCard.css";
 import { FaRegStar, FaStar } from "react-icons/fa";
 
-const RecipeCard = ({ data, onFavoriteToggle }) => {
+const RecipeCard = ({ data, onFavoriteToggle, onClick }) => {
   const [favorite, setFavorite] = useState(data.favorite);
 
-  const toggleFavorite = () => {
+  const toggleFavorite = (e) => {
+    e.stopPropagation(); // 🔥 카드 클릭과 즐겨찾기 클릭 충돌 방지
     setFavorite(!favorite);
     onFavoriteToggle(data.id);
   };
 
   return (
-    <div className="recipe-card">
-
+    <div className="recipe-card" onClick={() => onClick(data.id)}>
       {/* 이미지 영역 */}
       <div className="recipe-card-img">
         <div className="favorite-icon" onClick={toggleFavorite}>
@@ -25,13 +25,11 @@ const RecipeCard = ({ data, onFavoriteToggle }) => {
         ) : (
           <div className="placeholder-img" />
         )}
-
       </div>
 
       {/* 텍스트 */}
       <div className="recipe-card-info">
         <div className="recipe-name">{data.name}</div>
-        
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import React from "react";
 import RecipeCard from "./RecipeCard";
 import "./../css/RecipeCategory.css";
 
-const RecipeCategory = ({ title, items, onFavoriteToggle }) => {
+const RecipeCategory = ({ title, items, onFavoriteToggle, onCardClick }) => {
   return (
     <div className="recipe-category-wrapper">
       <h2 className="category-title">{title}</h2>
@@ -14,6 +14,7 @@ const RecipeCategory = ({ title, items, onFavoriteToggle }) => {
               key={item.id}
               data={item}
               onFavoriteToggle={onFavoriteToggle}
+              onClick={onCardClick}   // 🔥 카드 클릭 시 이동 기능 전달
             />
           ))
         ) : (
